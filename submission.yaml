@@ -1,0 +1,9 @@
+# Entry: plan-work-verify harness on Claude Opus 5.5 (see README.md).
+# Forked from the kit's `minimal` sample, extended with the `plan-verify`
+# multi-role loop, a document reader, domain checklists, and an MCP tool.
+name: ple-minimal-opus
+model_api: google-cloud/claude-opus-5-5
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
